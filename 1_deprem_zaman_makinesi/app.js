@@ -38,10 +38,12 @@
   };
 
   // ---------- Durum ----------
-  let ozellikler = [];   // zamana göre sıralı GeoJSON feature listesi
+  let tumOzellikler = []; // tüm kayıtlar (zamana göre sıralı)
+  let ozellikler = [];   // büyüklük filtresinden geçenler
+  let minMag = 4;
+  let sonKonum = null;   // son sorgulanan [lon, lat]
   let zamanlar = null;   // Float64Array, ikili arama için
   let buyukler = [];     // M >= 7 depremlerin indeksleri
-  let yilinEnBuyugu = {}; // yıl -> feature
   let BITIS = Date.now();
   let aySayisi = 0;
 
@@ -117,6 +119,15 @@
       'circle-opacity': ['*', 0.9, ['get', 'a']]
     } });
 
+    // Konum sorgusu: 50 km'lik daire ve merkez
+    map.addSource('konum', { type: 'geojson', data: bos });
+    map.addLayer({ id: 'konum-alan', type: 'fill', source: 'konum', filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'fill-color': '#ff9f1c', 'fill-opacity': 0.06 } }, 'hale');
+    map.addLayer({ id: 'konum-cizgi', type: 'line', source: 'konum', filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'line-color': '#ff9f1c', 'line-width': 1.5, 'line-dasharray': [2, 2], 'line-opacity': 0.9 } });
+    map.addLayer({ id: 'konum-merkez', type: 'circle', source: 'konum', filter: ['==', ['geometry-type'], 'Point'],
+      paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#ff9f1c', 'circle-stroke-width': 2 } });
+
     haritaHazir = true;
     veriyiYukle();
   });
@@ -138,24 +149,15 @@
       return;
     }
 
-    ozellikler = gj.features.filter(f => f && f.properties && isFinite(f.properties.t))
+    tumOzellikler = gj.features.filter(f => f && f.properties && isFinite(f.properties.t))
       .sort((a, b) => a.properties.t - b.properties.t);
-    zamanlar = Float64Array.from(ozellikler, f => f.properties.t);
+    esigiUygula();
 
-    buyukler = [];
-    yilinEnBuyugu = {};
-    ozellikler.forEach((f, i) => {
-      const p = f.properties;
-      if (p.mag >= BUYUK_ESIK) buyukler.push(i);
-      const y = p.year;
-      if (!yilinEnBuyugu[y] || p.mag > yilinEnBuyugu[y].properties.mag) yilinEnBuyugu[y] = f;
-    });
-
-    const sonT = zamanlar.length ? zamanlar[zamanlar.length - 1] : Date.now();
+    const sonT = tumOzellikler.length ? tumOzellikler[tumOzellikler.length - 1].properties.t : Date.now();
     BITIS = Math.max(sonT, Date.now());
     // Zaman aralığı veriden gelir: başlık ve kaydırıcı ilk kaydın yılından başlar
-    if (zamanlar.length) {
-      BASLANGIC_YIL = new Date(zamanlar[0]).getUTCFullYear();
+    if (tumOzellikler.length) {
+      BASLANGIC_YIL = new Date(tumOzellikler[0].properties.t).getUTCFullYear();
       BASLANGIC = Date.UTC(BASLANGIC_YIL, 0, 1);
     }
     const aralik = '(' + BASLANGIC_YIL + ' – ' + new Date(BITIS).getUTCFullYear() + ')';
@@ -163,6 +165,8 @@
     document.title = 'Türkiye Deprem Zaman Makinesi ' + aralik;
     aySayisi = ayIndeksi(BITIS);
     el.kaydirici.max = String(aySayisi);
+
+    grafigiKur();
 
     if (KAYIT) {
       zamanaGit(BASLANGIC, true);
@@ -172,6 +176,15 @@
       // Normal açılışta harita dolu görünsün: en sona git
       zamanaGit(BITIS, true);
     }
+  }
+
+  // Büyüklük filtresi: ozellikler / zamanlar / buyukler listelerini yeniden kurar
+  function esigiUygula() {
+    ozellikler = tumOzellikler.filter(f => f.properties.mag >= minMag);
+    zamanlar = Float64Array.from(ozellikler, f => f.properties.t);
+    buyukler = [];
+    ozellikler.forEach((f, i) => { if (f.properties.mag >= BUYUK_ESIK) buyukler.push(i); });
+    document.getElementById('esik-etiket').textContent = '(M ≥ ' + minMag.toFixed(1).replace('.', ',') + ')';
   }
 
   // ---------- Çizim ----------
@@ -228,6 +241,55 @@
       ? 'Yılın en büyüğü: <b>M' + enb.properties.mag.toFixed(1) + '</b> · ' + kisaYer(enb.properties.place)
       : '&nbsp;';
     if (!kaydiriciSurukleniyor) el.kaydirici.value = String(ayIndeksi(simdi));
+    grafigiBoya(yil);
+  }
+
+  // ---------- Yıllık grafik ----------
+  const grafikEl = document.getElementById('grafik');
+  let cubuklar = [];
+  let boyananYil = null;
+  function grafigiKur() {
+    const sayilar = {};
+    ozellikler.forEach(f => { sayilar[f.properties.year] = (sayilar[f.properties.year] || 0) + 1; });
+    const sonYil = new Date(BITIS).getUTCFullYear();
+    let enCok = 1;
+    for (let y = BASLANGIC_YIL; y <= sonYil; y++) enCok = Math.max(enCok, sayilar[y] || 0);
+    grafikEl.innerHTML = '';
+    cubuklar = [];
+    const etiket = document.createElement('div');
+    etiket.id = 'grafik-etiket';
+    etiket.style.display = 'none';
+    for (let y = BASLANGIC_YIL; y <= sonYil; y++) {
+      const n = sayilar[y] || 0;
+      const c = document.createElement('div');
+      c.className = 'cubuk';
+      c.style.height = Math.max(2, Math.sqrt(n / enCok) * 100) + '%';
+      c.dataset.yil = y;
+      c.addEventListener('mouseenter', () => {
+        etiket.textContent = y + ': ' + sayiBicim.format(n) + ' deprem';
+        etiket.style.display = 'block';
+        etiket.style.left = (c.offsetLeft + c.offsetWidth / 2) + 'px';
+        etiket.style.top = (c.offsetTop - 4) + 'px';
+      });
+      c.addEventListener('mouseleave', () => { etiket.style.display = 'none'; });
+      c.addEventListener('click', () => {
+        duraklamaBitis = 0;
+        zamanaGit(y === sonYil ? BITIS : Date.UTC(y + 1, 0, 1) - 1, true);
+      });
+      grafikEl.appendChild(c);
+      cubuklar.push(c);
+    }
+    grafikEl.parentNode.appendChild(etiket);
+    boyananYil = null;
+  }
+  function grafigiBoya(yil) {
+    if (yil === boyananYil || !cubuklar.length) return;
+    boyananYil = yil;
+    cubuklar.forEach((c, i) => {
+      const y = BASLANGIC_YIL + i;
+      c.classList.toggle('gecmis', y < yil);
+      c.classList.toggle('simdi', y === yil);
+    });
   }
 
   // ---------- Zaman kontrolü ----------
@@ -329,6 +391,17 @@
     [...el.hizlar.children].forEach(x => x.classList.toggle('secili', x === b));
   });
 
+  document.getElementById('esikler').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-esik]');
+    if (!b || !tumOzellikler.length) return;
+    minMag = Number(b.dataset.esik);
+    [...b.parentNode.children].forEach(x => x.classList.toggle('secili', x === b));
+    esigiUygula();
+    grafigiKur();
+    zamanaGit(simdi, true);
+    if (sonKonum && !konumEl.classList.contains('gizli')) konumSorgula(sonKonum[0], sonKonum[1]);
+  });
+
   el.modlar.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-mod]');
     if (!b) return;
@@ -366,5 +439,82 @@
   map.on('click', (e) => {
     if (!map.getLayer('nokta')) return;
     if (!map.queryRenderedFeatures(e.point, { layers: ['nokta'] }).length) el.ipucu.classList.add('gizli');
+    if (!KAYIT) konumSorgula(e.lngLat.lng, e.lngLat.lat);
+  });
+
+  // ---------- Konum sorgusu ----------
+  const YARICAP_KM = 50;
+  const konumEl = document.getElementById('konum');
+  const konumIcerik = document.getElementById('konum-icerik');
+  const konumIpucu = document.getElementById('konum-ipucu');
+
+  function mesafeKm(lon1, lat1, lon2, lat2) {
+    const R = 6371, r = Math.PI / 180;
+    const dLat = (lat2 - lat1) * r, dLon = (lon2 - lon1) * r;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function daire(lon, lat, km) {
+    const k = [];
+    for (let i = 0; i <= 64; i++) {
+      const aci = (i / 64) * 2 * Math.PI;
+      const dLat = (km / 111.32) * Math.sin(aci);
+      const dLon = (km / (111.32 * Math.cos(lat * Math.PI / 180))) * Math.cos(aci);
+      k.push([lon + dLon, lat + dLat]);
+    }
+    return k;
+  }
+  function depremYazisi(f) {
+    const p = f.properties;
+    return '<b>M' + p.mag.toFixed(1) + '</b> · ' + kisaYer(p.place) + '<br>' + trTarih.format(new Date(p.t));
+  }
+
+  function konumSorgula(lon, lat) {
+    if (!zamanlar) return;
+    sonKonum = [lon, lat];
+    const icinde = ozellikler.filter(f => mesafeKm(lon, lat, f.geometry.coordinates[0], f.geometry.coordinates[1]) <= YARICAP_KM);
+    map.getSource('konum').setData({ type: 'FeatureCollection', features: [
+      { type: 'Feature', geometry: { type: 'Polygon', coordinates: [daire(lon, lat, YARICAP_KM)] }, properties: {} },
+      { type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: {} }
+    ] });
+
+    if (!icinde.length) {
+      konumIcerik.innerHTML = '<div class="konum-sayi">0</div><div class="sifir">' + BASLANGIC_YIL +
+        '\'dan bu yana burada M' + minMag + '+ deprem kaydı yok.</div>';
+    } else {
+      const enBuyuk = icinde.reduce((a, b) => (b.properties.mag > a.properties.mag ? b : a));
+      const enSon = icinde[icinde.length - 1];
+      const ustEsik = minMag + 1;
+      const m5 = icinde.filter(f => f.properties.mag >= ustEsik).length;
+      const yillar = new Date(BITIS).getUTCFullYear() - BASLANGIC_YIL + 1;
+      konumIcerik.innerHTML =
+        '<div class="konum-sayi">' + sayiBicim.format(icinde.length) + ' <small>deprem (M ≥ ' + minMag + ', ' + BASLANGIC_YIL + '–bugün)</small></div>' +
+        '<div class="satir">Yılda ortalama <b>' + (icinde.length / yillar).toFixed(1).replace('.', ',') + '</b> · M' + ustEsik + ' ve üstü: <b>' + m5 + '</b></div>' +
+        '<div class="satir"><span class="etiket">En büyüğü</span>' + depremYazisi(enBuyuk) + '</div>' +
+        '<div class="satir"><span class="etiket">En sonuncusu</span>' + depremYazisi(enSon) + '</div>';
+    }
+    konumEl.classList.remove('gizli');
+    konumIpucu.classList.add('gizli');
+  }
+
+  document.getElementById('konum-kapat').addEventListener('click', () => {
+    konumEl.classList.add('gizli');
+    konumIpucu.classList.remove('gizli');
+    map.getSource('konum').setData(bos);
+  });
+
+  const konumumBtn = document.getElementById('konumum');
+  if (!navigator.geolocation) konumumBtn.style.display = 'none';
+  konumumBtn.addEventListener('click', () => {
+    konumumBtn.textContent = 'Konum alınıyor…';
+    navigator.geolocation.getCurrentPosition((poz) => {
+      const { longitude: lon, latitude: lat } = poz.coords;
+      konumumBtn.textContent = 'Konumumu kullan';
+      map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 7) });
+      konumSorgula(lon, lat);
+    }, () => {
+      konumumBtn.textContent = 'Konum alınamadı';
+      setTimeout(() => { konumumBtn.textContent = 'Konumumu kullan'; }, 2500);
+    }, { timeout: 10000 });
   });
 })();

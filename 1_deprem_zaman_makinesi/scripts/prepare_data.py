@@ -30,6 +30,34 @@ MIN_YIL = 1976
 ENLEM = (34.0, 44.0)
 BOYLAM = (24.0, 46.0)
 
+# Yalnızca Türkiye. AFAD "Location" alanı iki biçimde gelir:
+#   "Pazarcık (Kahramanmaraş)"                         -> karada; parantez bir Türkiye ili olmalı
+#   "<yer> - [27.20 km] Seferihisar (İzmir)"            -> deprem <yer>'de, en yakın Türkiye noktası km kadar uzakta
+# İkinci biçimde <yer> parantez içeriyorsa (ör. "Girit Adası (Kriti)", "Khoy (İran)") başka ülkededir ve atılır.
+# Yalnızca deniz adıysa ("Ege Denizi", "Akdeniz") kıyıya en fazla DENIZ_MAX_KM uzaklıktakiler tutulur.
+DENIZ_MAX_KM = 30
+ILLER = set("""Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın
+Balıkesir Bartın Batman Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum
+Denizli Diyarbakır Düzce Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane
+Hakkari Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman Kars Kastamonu Kayseri
+Kilis Kırıkkale Kırklareli Kırşehir Kocaeli Konya Kütahya Malatya Manisa Mardin Mersin Muğla Muş
+Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Şanlıurfa Siirt Sinop Şırnak Sivas Tekirdağ Tokat
+Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak""".split())
+assert len(ILLER) == 81
+
+
+def turkiyede_mi(yer):
+    yer = str(yer).strip()
+    m = re.match(r"^(.*?)\s*-\s*\[([\d.,]+)\s*km\]\s*(.*)$", yer)
+    if m:
+        bas, km, son = m.group(1), float(m.group(2).replace(",", ".")), m.group(3)
+        if "(" in bas or km > DENIZ_MAX_KM:
+            return False
+        yer = son
+    il = re.search(r"\(([^()]*)\)\s*$", yer)
+    return bool(il) and il.group(1).strip() in ILLER
+
+
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -110,6 +138,7 @@ def main():
 
     kayitlar = {}
     atlanan = 0
+    disarida = 0
     for d in dosyalar:
         satirlar = xlsx_oku(d) if d.suffix.lower() == ".xlsx" else csv_oku(d)
         print(f"{d.name}: {len(satirlar)} satır")
@@ -124,6 +153,9 @@ def main():
             if mag < MIN_MAG or zt.year < MIN_YIL:
                 continue
             if not (ENLEM[0] <= lat <= ENLEM[1] and BOYLAM[0] <= lon <= BOYLAM[1]):
+                continue
+            if not turkiyede_mi(r.get("Location", "")):
+                disarida += 1
                 continue
             anahtar = str(r.get("EventID") or "").strip() or f"{zt.isoformat()}|{lat}|{lon}"
             kayitlar[anahtar] = {
@@ -150,7 +182,7 @@ def main():
         return f"M{p['mag']:.1f}  {z}  {p['depth']:>5.1f} km  {p['place']}"
 
     print()
-    print(f"Toplam kayıt: {len(ozellikler)}  (okunamayan satır: {atlanan})")
+    print(f"Toplam kayıt: {len(ozellikler)}  (Türkiye dışı atılan: {disarida}, okunamayan satır: {atlanan})")
     if ozellikler:
         print("En eski:", goster(ozellikler[0]))
         print("En yeni:", goster(ozellikler[-1]))

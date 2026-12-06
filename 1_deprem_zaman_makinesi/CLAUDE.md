@@ -44,7 +44,7 @@ deprem-zaman-makinesi/
 
 ## Veri
 - **Kaynak:** AFAD Deprem Kataloğu (deprem.afad.gov.tr). Ömer CSV'yi elle indirip `data/raw/` klasörüne koyacak.
-- **Filtre:** 1990'dan bugüne (AFAD kataloğunda 1990 öncesi M≥4 kaydı yok), büyüklüğü M ≥ 4.0 olan depremler, Türkiye ve yakın çevresi.
+- **Filtre:** 1990'dan bugüne (AFAD kataloğunda 1990 öncesi M≥4 kaydı yok), büyüklüğü M ≥ 4.0 olan depremler, yalnızca Türkiye (komşu ülkeler ve kıyıdan 30 km'den uzak deniz depremleri çıkarılır).
 - **ÖNEMLİ:** CSV'nin sütun adlarını ve biçimini varsayma. Script yazmadan önce dosyanın ilk satırlarını oku, sütunları bana göster. Tarih biçimini, ondalık ayracını (nokta mı virgül mü) ve kodlamayı (UTF-8 mi, başka bir şey mi) kontrol et.
 - `prepare_data.py` şunları yapsın:
   - CSV'yi okuyup GeoJSON Point FeatureCollection'a çevirsin.

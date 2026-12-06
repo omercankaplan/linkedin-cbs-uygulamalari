@@ -36,7 +36,7 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
 }
 #vurgu.gizli { opacity: 0; }
 
-#lejant { position: absolute; left: 12px; bottom: 112px; padding: 8px 10px; font-size: 11px; width: 160px; }
+#lejant { position: absolute; left: 12px; bottom: 160px; padding: 8px 10px; font-size: 11px; width: 160px; }
 .lejant-baslik { color: var(--soluk); margin: 2px 0 4px; }
 .renk-cubugu { height: 8px; border-radius: 4px;
   background: linear-gradient(90deg, #ffe066 0%, #ff9f1c 15%, #f25c54 40%, #9b5de5 100%); }
@@ -70,6 +70,31 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
 .gizli { display: none; }
 #vurgu.gizli { display: block; }
 
+/* Yıllık grafik */
+#grafik { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 2px; height: 46px; cursor: pointer; }
+#grafik .cubuk { flex: 1; min-width: 2px; background: rgba(255,255,255,.16); border-radius: 2px 2px 0 0; position: relative; transition: background .15s; }
+#grafik .cubuk.gecmis { background: rgba(255,159,28,.55); }
+#grafik .cubuk.simdi { background: var(--vurgu); box-shadow: 0 0 8px rgba(255,159,28,.7); }
+#grafik .cubuk:hover { background: #fff; }
+#grafik-etiket { position: absolute; transform: translate(-50%, -100%); top: -4px; padding: 3px 7px; border-radius: 6px; font-size: 11px;
+  background: rgba(10,12,18,.95); border: 1px solid var(--cizgi); white-space: nowrap; pointer-events: none; }
+
+/* Konum sorgusu */
+#konum { position: absolute; top: 62px; left: 12px; width: 270px; padding: 12px 14px; font-size: 13px; line-height: 1.5;
+  background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#konum-kapat { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: var(--soluk); font-size: 20px; cursor: pointer; }
+.konum-baslik { color: var(--soluk); margin-bottom: 4px; }
+.konum-sayi { font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.konum-sayi small { font-size: 13px; font-weight: 400; color: var(--soluk); }
+#konum .satir { margin-top: 6px; }
+#konum .etiket { color: var(--soluk); font-size: 11px; display: block; }
+#konum b { color: var(--vurgu); }
+#konum .sifir { color: var(--soluk); }
+#konum-ipucu { position: absolute; top: 62px; left: 12px; padding: 7px 10px; font-size: 12px; color: var(--soluk);
+  background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 8px; max-width: 270px; }
+#konum-ipucu button { display: block; margin-top: 6px; background: rgba(255,159,28,.18); color: var(--yazi);
+  border: 1px solid rgba(255,159,28,.4); border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
+
 /* MapLibre atıf kutusu koyu temaya uysun */
 .maplibregl-ctrl-attrib { background: rgba(12, 14, 20, .7) !important; color: var(--soluk); }
 .maplibregl-ctrl-attrib a { color: var(--soluk) !important; }
@@ -84,11 +109,13 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
   #yil { font-size: 40px; }
   #bilgi .satir { font-size: 15px; }
   #lejant { display: none; }
+  #konum, #konum-ipucu { top: auto; bottom: 250px; left: 12px; right: 12px; width: auto; max-width: none; }
+  #grafik { height: 34px; }
   #kontroller { bottom: 26px; padding: 8px; }
   .grup button { padding: 8px 10px; }
   #vurgu { font-size: 16px; top: 40%; white-space: normal; text-align: center; width: max-content; max-width: 90%; }
 }
 
 /* Video kayıt modu (?kayit=1) */
-body.kayit #kontroller, body.kayit #lejant, body.kayit #altbilgi, body.kayit #ipucu { display: none !important; }
+body.kayit #kontroller, body.kayit #lejant, body.kayit #altbilgi, body.kayit #ipucu, body.kayit #konum, body.kayit #konum-ipucu { display: none !important; }
 body.kayit #baslik h1 { font-size: 15px; }

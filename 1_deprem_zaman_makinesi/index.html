@@ -19,7 +19,7 @@
   <section id="bilgi" aria-live="polite">
     <div id="yil">1990</div>
     <div id="ay"></div>
-    <div class="satir"><span id="sayi">0</span> deprem <small>(M ≥ 4.0)</small></div>
+    <div class="satir"><span id="sayi">0</span> deprem <small id="esik-etiket">(M ≥ 4.0)</small></div>
     <div class="satir kucuk" id="yilin-enbuyugu">&nbsp;</div>
   </section>
 
@@ -38,7 +38,17 @@
     </div>
   </section>
 
+  <section id="konum" class="gizli" aria-live="polite">
+    <button id="konum-kapat" type="button" aria-label="Kapat">×</button>
+    <div class="konum-baslik">Bu noktanın <b>50 km</b> çevresi</div>
+    <div id="konum-icerik"></div>
+  </section>
+
+  <div id="konum-ipucu">📍 Haritada bir yere tıkla: çevresinde kaç deprem olmuş gör.
+    <button id="konumum" type="button">Konumumu kullan</button></div>
+
   <section id="kontroller">
+    <div id="grafik" aria-label="Yıllık deprem sayısı"></div>
     <button id="oynat" type="button" aria-label="Oynat">▶</button>
     <input id="kaydirici" type="range" min="0" max="0" step="1" value="0" aria-label="Zaman">
     <div class="secenekler">
@@ -46,6 +56,11 @@
         <button type="button" data-hiz="1" class="secili">1x</button>
         <button type="button" data-hiz="2">2x</button>
         <button type="button" data-hiz="4">4x</button>
+      </div>
+      <div class="grup" id="esikler" role="group" aria-label="Büyüklük filtresi">
+        <button type="button" data-esik="4" class="secili">M4+</button>
+        <button type="button" data-esik="5">M5+</button>
+        <button type="button" data-esik="6">M6+</button>
       </div>
       <div class="grup" id="modlar" role="group" aria-label="Gösterim modu">
         <button type="button" data-mod="birikimli" class="secili">Birikimli</button>

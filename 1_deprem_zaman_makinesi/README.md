@@ -8,7 +8,7 @@
 
 ## Türkçe
 
-Türkiye ve yakın çevresinde 1990'dan bugüne yaşanan **M ≥ 4.0** depremleri zaman içinde oynatan interaktif bir web haritası. LinkedIn CBS mini uygulama serisinin 1. haftası.
+Türkiye'de 1990'dan bugüne yaşanan **M ≥ 4.0** depremleri zaman içinde oynatan interaktif bir web haritası. LinkedIn CBS mini uygulama serisinin 1. haftası.
 
 ### Özellikler
 - Zaman kaydırıcısı (ay adımları), Oynat / Duraklat ve 1x · 2x · 4x hız
@@ -17,11 +17,15 @@ Türkiye ve yakın çevresinde 1990'dan bugüne yaşanan **M ≥ 4.0** depremler
 - Bilgi paneli: yıl, toplam deprem sayısı, yılın en büyük depremi
 - M ≥ 7.0 depremlerde oynatma kısa bir süre durur ve etiket gösterir (etiketler veriden üretilir)
 - Üzerine gelince tarih, büyüklük, derinlik ve konum
+- **Konum sorgusu:** haritada bir yere tıkla (ya da "Konumumu kullan"): 50 km çevredeki deprem sayısı, en büyüğü ve en sonuncusu
+- **Büyüklük filtresi:** M4+, M5+, M6+
+- Yıllık deprem sayısı grafiği; bir çubuğa tıklayınca o yıla gider
 - Mobil uyumlu
 - **Video kayıt modu:** adrese `?kayit=1` ekleyin. Kontroller gizlenir ve oynatma 4x hızla otomatik başlar (yaklaşık 30 sn). Hız `&hiz=2` gibi bir parametreyle değiştirilebilir.
 
 ### Veri
 - Kaynak: [AFAD Deprem Kataloğu](https://deprem.afad.gov.tr) (enlem 34–44, boylam 24–46, M ≥ 4.0). Katalogda 1990 öncesi kayıt bulunmuyor.
+- Yalnızca Türkiye: konumu bir Türkiye ilinde olan depremler ile kıyıya en fazla 30 km uzaklıktaki deniz depremleri tutulur. Komşu ülkelerdeki ve açık denizdeki depremler çıkarılır.
 - Zamanlar AFAD'daki gibi Türkiye yerel saatiyle gösterilir.
 - Büyüklük türleri (Mw, Md, ML…) katalogdaki gibi kullanılmıştır.
 
@@ -47,7 +51,7 @@ Hazırlayan: **Ömercan Kaplan**, Coğrafya, Bakırçay Üniversitesi
 
 ## English
 
-An interactive web map that replays **M ≥ 4.0** earthquakes in and around Turkey from 1990 to today. Week 1 of a LinkedIn GIS mini-app series.
+An interactive web map that replays **M ≥ 4.0** earthquakes in Turkey from 1990 to today. Week 1 of a LinkedIn GIS mini-app series.
 
 ### Features
 - Time slider (monthly steps), play / pause and 1x · 2x · 4x speed
@@ -56,11 +60,14 @@ An interactive web map that replays **M ≥ 4.0** earthquakes in and around Turk
 - Info panel: year, running total, the year's largest event
 - Playback pauses briefly at M ≥ 7.0 events with a label generated from the data
 - Hover tooltip with date, magnitude, depth and location
+- **Location query:** click anywhere (or use your location) to see quakes within 50 km
+- **Magnitude filter:** M4+, M5+, M6+
+- Clickable yearly bar chart
 - Mobile friendly
 - **Recording mode:** add `?kayit=1` to the URL. Controls are hidden and playback starts automatically at 4x (about 30 s).
 
 ### Data
-Source: [AFAD Earthquake Catalogue](https://deprem.afad.gov.tr) (lat 34–44, lon 24–46, M ≥ 4.0). The catalogue has no events before 1990. Times are shown in Turkish local time, as published by AFAD. To rebuild the data, put AFAD `.xlsx`/`.csv` exports in `data/raw/` and run `python scripts/prepare_data.py` (standard library only).
+Source: [AFAD Earthquake Catalogue](https://deprem.afad.gov.tr) (lat 34–44, lon 24–46, M ≥ 4.0). The catalogue has no events before 1990. Only events located in a Turkish province, or offshore within 30 km of the Turkish coast, are kept. Times are shown in Turkish local time, as published by AFAD. To rebuild the data, put AFAD `.xlsx`/`.csv` exports in `data/raw/` and run `python scripts/prepare_data.py` (standard library only).
 
 ### Run locally
 ```

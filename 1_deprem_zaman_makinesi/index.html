@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Türkiye Deprem Zaman Makinesi (1990 – 2026)</title>
+  <meta name="description" content="1990'dan bugüne Türkiye ve çevresindeki M≥4.0 depremleri zaman içinde oynatan interaktif harita.">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header id="baslik">
+    <h1>Türkiye Deprem Zaman Makinesi <span id="aralik">(1990 – 2026)</span></h1>
+  </header>
+
+  <section id="bilgi" aria-live="polite">
+    <div id="yil">1990</div>
+    <div id="ay"></div>
+    <div class="satir"><span id="sayi">0</span> deprem <small>(M ≥ 4.0)</small></div>
+    <div class="satir kucuk" id="yilin-enbuyugu">&nbsp;</div>
+  </section>
+
+  <div id="vurgu" class="gizli"></div>
+
+  <section id="lejant">
+    <div class="lejant-baslik">Derinlik (km)</div>
+    <div class="renk-cubugu"></div>
+    <div class="renk-etiketleri"><span>0</span><span>15</span><span>40</span><span>100+</span></div>
+    <div class="lejant-baslik">Büyüklük</div>
+    <div class="boyutlar">
+      <span><i style="width:5px;height:5px"></i>4</span>
+      <span><i style="width:10px;height:10px"></i>5</span>
+      <span><i style="width:18px;height:18px"></i>6</span>
+      <span><i style="width:30px;height:30px"></i>7+</span>
+    </div>
+  </section>
+
+  <section id="kontroller">
+    <button id="oynat" type="button" aria-label="Oynat">▶</button>
+    <input id="kaydirici" type="range" min="0" max="0" step="1" value="0" aria-label="Zaman">
+    <div class="secenekler">
+      <div class="grup" id="hizlar" role="group" aria-label="Hız">
+        <button type="button" data-hiz="1" class="secili">1x</button>
+        <button type="button" data-hiz="2">2x</button>
+        <button type="button" data-hiz="4">4x</button>
+      </div>
+      <div class="grup" id="modlar" role="group" aria-label="Gösterim modu">
+        <button type="button" data-mod="birikimli" class="secili">Birikimli</button>
+        <button type="button" data-mod="kayan">Kayan pencere</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="altbilgi">
+    Veri: AFAD Deprem Kataloğu · Hazırlayan: Ömercan Kaplan ·
+    <a href="https://github.com/omercankaplan/linkedin-cbs-uygulamalari" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <div id="ipucu" class="gizli"></div>
+  <div id="hata" class="gizli"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

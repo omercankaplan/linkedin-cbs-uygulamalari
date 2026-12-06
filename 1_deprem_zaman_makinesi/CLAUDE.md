@@ -2,7 +2,7 @@
 
 ## Proje özeti
 Türkiye ve çevresindeki depremleri zaman içinde oynatan, interaktif ve tek sayfalık bir web haritası.
-Kullanıcı bir zaman kaydırıcısıyla yıllar arasında gezinebilir ya da "Oynat" düğmesine basıp 1976'dan bugüne depremlerin haritada belirişini izleyebilir.
+Kullanıcı bir zaman kaydırıcısıyla yıllar arasında gezinebilir ya da "Oynat" düğmesine basıp 1990'dan bugüne depremlerin haritada belirişini izleyebilir.
 
 Bu proje bir LinkedIn mini uygulama serisinin ilk haftası. Hedefler:
 - Bir-iki oturumda bitecek kadar sade olmalı.
@@ -44,7 +44,7 @@ deprem-zaman-makinesi/
 
 ## Veri
 - **Kaynak:** AFAD Deprem Kataloğu (deprem.afad.gov.tr). Ömer CSV'yi elle indirip `data/raw/` klasörüne koyacak.
-- **Filtre:** 1976'dan bugüne, büyüklüğü M ≥ 4.0 olan depremler, Türkiye ve yakın çevresi.
+- **Filtre:** 1990'dan bugüne (AFAD kataloğunda 1990 öncesi M≥4 kaydı yok), büyüklüğü M ≥ 4.0 olan depremler, Türkiye ve yakın çevresi.
 - **ÖNEMLİ:** CSV'nin sütun adlarını ve biçimini varsayma. Script yazmadan önce dosyanın ilk satırlarını oku, sütunları bana göster. Tarih biçimini, ondalık ayracını (nokta mı virgül mü) ve kodlamayı (UTF-8 mi, başka bir şey mi) kontrol et.
 - `prepare_data.py` şunları yapsın:
   - CSV'yi okuyup GeoJSON Point FeatureCollection'a çevirsin.
@@ -56,7 +56,7 @@ deprem-zaman-makinesi/
 ## Özellikler
 
 ### Zorunlu
-1. **Zaman kaydırıcısı:** 1976'dan bugüne. Yıl ya da ay adımlarıyla ilerlesin.
+1. **Zaman kaydırıcısı:** 1990'dan bugüne (başlangıç yılı veriden alınır). Yıl ya da ay adımlarıyla ilerlesin.
 2. **Oynat / Duraklat düğmesi** ve hız seçimi (1x, 2x, 4x).
 3. **Gösterim modu:**
    - *Birikimli:* o tarihe kadarki tüm depremler görünür.
@@ -81,7 +81,7 @@ deprem-zaman-makinesi/
 
 ## Tasarım
 - Koyu tema. Depremler koyu zemin üzerinde parlayan noktalar gibi görünsün.
-- Başlık: "Türkiye Deprem Zaman Makinesi (1976 – 2026)".
+- Başlık: "Türkiye Deprem Zaman Makinesi (1990 – 2026)".
 - Küçük ve okunaklı bir altbilgi olsun. İçeriği: "Veri: AFAD Deprem Kataloğu · Hazırlayan: Ömercan Kaplan" ve GitHub linki.
 - Sade ve temiz bir görünüm olsun. Gereksiz panel veya efekt ekleme.
 

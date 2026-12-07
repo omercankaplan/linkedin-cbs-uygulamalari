@@ -47,6 +47,11 @@
   <div id="konum-ipucu">📍 Haritada bir yere tıkla: çevresinde kaç deprem olmuş gör.
     <button id="konumum" type="button">Konumumu kullan</button></div>
 
+  <section id="buyuk-liste" class="gizli">
+    <div class="liste-baslik">M6 ve üstü depremler <button id="liste-kapat" type="button" aria-label="Kapat">×</button></div>
+    <ol id="liste"></ol>
+  </section>
+
   <section id="kontroller">
     <div id="grafik" aria-label="Yıllık deprem sayısı"></div>
     <button id="oynat" type="button" aria-label="Oynat">▶</button>
@@ -62,6 +67,7 @@
         <button type="button" data-esik="5">M5+</button>
         <button type="button" data-esik="6">M6+</button>
       </div>
+      <button type="button" id="liste-ac" class="tekil">Büyük depremler</button>
       <div class="grup" id="modlar" role="group" aria-label="Gösterim modu">
         <button type="button" data-mod="birikimli" class="secili">Birikimli</button>
         <button type="button" data-mod="kayan">Kayan pencere</button>

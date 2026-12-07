@@ -95,6 +95,20 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
 #konum-ipucu button { display: block; margin-top: 6px; background: rgba(255,159,28,.18); color: var(--yazi);
   border: 1px solid rgba(255,159,28,.4); border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
 
+/* Büyük depremler listesi */
+.tekil { background: transparent; color: var(--soluk); border: 1px solid var(--cizgi); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+.tekil.secili { background: rgba(255,159,28,.18); color: var(--yazi); }
+#buyuk-liste { position: absolute; right: 12px; top: 180px; bottom: 200px; width: 290px; display: flex; flex-direction: column;
+  background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#buyuk-liste.gizli { display: none; }
+.liste-baslik { padding: 10px 14px 6px; font-size: 13px; color: var(--soluk); position: relative; }
+#liste-kapat { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: var(--soluk); font-size: 20px; cursor: pointer; }
+#liste { list-style: none; margin: 0; padding: 0 6px 8px; overflow-y: auto; }
+#liste li { padding: 7px 8px; border-radius: 7px; cursor: pointer; font-size: 13px; line-height: 1.35; display: grid; grid-template-columns: 46px 1fr; gap: 0 8px; }
+#liste li:hover, #liste li.aktif { background: rgba(255,159,28,.14); }
+#liste .m { font-size: 17px; font-weight: 700; color: var(--vurgu); grid-row: span 2; align-self: center; }
+#liste .tarih { color: var(--soluk); font-size: 11px; }
+
 /* MapLibre atıf kutusu koyu temaya uysun */
 .maplibregl-ctrl-attrib { background: rgba(12, 14, 20, .7) !important; color: var(--soluk); }
 .maplibregl-ctrl-attrib a { color: var(--soluk) !important; }
@@ -111,11 +125,12 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
   #lejant { display: none; }
   #konum, #konum-ipucu { top: auto; bottom: 250px; left: 12px; right: 12px; width: auto; max-width: none; }
   #grafik { height: 34px; }
+  #buyuk-liste { left: 12px; right: 12px; width: auto; top: 190px; bottom: 250px; }
   #kontroller { bottom: 26px; padding: 8px; }
   .grup button { padding: 8px 10px; }
   #vurgu { font-size: 16px; top: 40%; white-space: normal; text-align: center; width: max-content; max-width: 90%; }
 }
 
 /* Video kayıt modu (?kayit=1) */
-body.kayit #kontroller, body.kayit #lejant, body.kayit #altbilgi, body.kayit #ipucu, body.kayit #konum, body.kayit #konum-ipucu { display: none !important; }
+body.kayit #kontroller, body.kayit #lejant, body.kayit #altbilgi, body.kayit #ipucu, body.kayit #konum, body.kayit #konum-ipucu, body.kayit #buyuk-liste { display: none !important; }
 body.kayit #baslik h1 { font-size: 15px; }

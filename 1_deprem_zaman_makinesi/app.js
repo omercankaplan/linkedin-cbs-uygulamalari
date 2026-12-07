@@ -167,6 +167,7 @@
     el.kaydirici.max = String(aySayisi);
 
     grafigiKur();
+    listeyiKur();
 
     if (KAYIT) {
       zamanaGit(BASLANGIC, true);
@@ -441,6 +442,42 @@
     if (!map.queryRenderedFeatures(e.point, { layers: ['nokta'] }).length) el.ipucu.classList.add('gizli');
     if (!KAYIT) konumSorgula(e.lngLat.lng, e.lngLat.lat);
   });
+
+  // ---------- Büyük depremler listesi ----------
+  const listePanel = document.getElementById('buyuk-liste');
+  const listeEl = document.getElementById('liste');
+  const listeAc = document.getElementById('liste-ac');
+  function listeyiKur() {
+    const secilen = tumOzellikler.filter(f => f.properties.mag >= 6)
+      .sort((a, b) => b.properties.t - a.properties.t);
+    listeEl.innerHTML = '';
+    secilen.forEach(f => {
+      const p = f.properties;
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="m">' + p.mag.toFixed(1) + '</span><span>' + kisaYer(p.place) +
+        '</span><span class="tarih">' + trTarih.format(new Date(p.t)) + ' · ' + p.depth.toFixed(0) + ' km derinlik</span>';
+      li.addEventListener('click', () => depremeGit(f, li));
+      listeEl.appendChild(li);
+    });
+  }
+  function depremeGit(f, li) {
+    durdur();
+    duraklamaBitis = 0;
+    [...listeEl.children].forEach(x => x.classList.toggle('aktif', x === li));
+    const [lon, lat] = f.geometry.coordinates;
+    // Zamanı depremden bir gün sonrasına al: deprem ve ilk artçılar görünsün
+    zamanaGit(f.properties.t + 24 * 3600 * 1000, true);
+    map.flyTo({ center: [lon, lat], zoom: Math.max(7, map.getZoom()), speed: 1.4 });
+    buyukDepremVurgusu(f);
+    konumSorgula(lon, lat);
+    if (window.innerWidth < 640) listeyiKapat();
+  }
+  function listeyiKapat() { listePanel.classList.add('gizli'); listeAc.classList.remove('secili'); }
+  listeAc.addEventListener('click', () => {
+    const acik = listePanel.classList.toggle('gizli') === false;
+    listeAc.classList.toggle('secili', acik);
+  });
+  document.getElementById('liste-kapat').addEventListener('click', listeyiKapat);
 
   // ---------- Konum sorgusu ----------
   const YARICAP_KM = 50;

@@ -54,10 +54,11 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
   background: var(--vurgu); color: #111; }
 #kaydirici { width: 100%; accent-color: var(--vurgu); height: 28px; }
 .secenekler { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
-.grup { display: inline-flex; border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
-.grup button { background: transparent; color: var(--soluk); border: 0; padding: 7px 12px; font-size: 13px; cursor: pointer; }
-.grup button + button { border-left: 1px solid var(--cizgi); }
-.grup button.secili { background: rgba(255, 159, 28, .18); color: var(--yazi); }
+.grup { display: inline-flex; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; overflow: hidden; }
+.grup button { background: rgba(255,255,255,.10); color: #e4e8ef; border: 0; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+.grup button + button { border-left: 1px solid rgba(255,255,255,.22); }
+.grup button:hover, .tekil:hover { background: rgba(255,255,255,.2); color: #fff; }
+.grup button.secili { background: var(--vurgu); color: #111; font-weight: 600; }
 
 #altbilgi { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; color: var(--soluk); pointer-events: none; }
 #altbilgi a { color: var(--soluk); pointer-events: auto; }
@@ -107,8 +108,8 @@ body.uc-boyut .lejant-2b { display: none; }
 .lejant-not { color: var(--soluk); font-size: 10.5px; line-height: 1.4; }
 
 /* Büyük depremler listesi */
-.tekil { background: transparent; color: var(--soluk); border: 1px solid var(--cizgi); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
-.tekil.secili { background: rgba(255,159,28,.18); color: var(--yazi); }
+.tekil { background: rgba(255,255,255,.10); color: #e4e8ef; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+.tekil.secili { background: var(--vurgu); color: #111; font-weight: 600; border-color: var(--vurgu); }
 #buyuk-liste { position: absolute; right: 12px; top: 180px; bottom: 200px; width: 290px; display: flex; flex-direction: column;
   background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 #buyuk-liste.gizli { display: none; }

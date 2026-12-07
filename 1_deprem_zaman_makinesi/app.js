@@ -85,6 +85,7 @@
     dragRotate: false, pitchWithRotate: false
   });
   map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-right');
 
   const bos = { type: 'FeatureCollection', features: [] };
 

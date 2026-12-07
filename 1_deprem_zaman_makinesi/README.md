@@ -20,7 +20,7 @@ Türkiye'de 1990'dan bugüne yaşanan **M ≥ 4.0** depremleri zaman içinde oyn
 - **Konum sorgusu:** haritada bir yere tıkla (ya da "Konumumu kullan"): 50 km çevredeki deprem sayısı, en büyüğü ve en sonuncusu
 - **Büyüklük filtresi:** M4+, M5+, M6+
 - **Büyük depremler listesi:** M6+ depremlere tıklayınca harita oraya uçar ve zaman o güne gider
-- **3B mod:** ~25 km'lik karelerde açığa çıkan toplam deprem enerjisi yükselen sütunlarla gösterilir (`?3b=1` ile doğrudan açılır)
+- **3B mod:** her deprem bir sütun; yüksekliği ve rengi büyüklüğe göre (M4 sarı/kısa … M7+ mor/uzun). `?3b=1` ile doğrudan açılır
 - Yıllık deprem sayısı grafiği; bir çubuğa tıklayınca o yıla gider
 - Mobil uyumlu
 - **Video kayıt modu:** adrese `?kayit=1` ekleyin. Kontroller gizlenir ve oynatma 4x hızla otomatik başlar (yaklaşık 30 sn). Hız `&hiz=2` gibi bir parametreyle değiştirilebilir.
@@ -65,7 +65,7 @@ An interactive web map that replays **M ≥ 4.0** earthquakes in Turkey from 199
 - **Location query:** click anywhere (or use your location) to see quakes within 50 km
 - **Magnitude filter:** M4+, M5+, M6+
 - **Major earthquakes list:** click an M6+ event to fly there and jump to that date
-- **3D mode:** seismic energy released per ~25 km cell as extruded columns (`?3b=1`)
+- **3D mode:** every earthquake as a column, height and colour by magnitude (`?3b=1`)
 - Clickable yearly bar chart
 - Mobile friendly
 - **Recording mode:** add `?kayit=1` to the URL. Controls are hidden and playback starts automatically at 4x (about 30 s).

@@ -84,8 +84,8 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
   background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 #konum-kapat { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: var(--soluk); font-size: 20px; cursor: pointer; }
 .konum-baslik { color: var(--soluk); margin-bottom: 6px; }
-.yaricaplar { margin-bottom: 8px; }
-.yaricaplar button { padding: 4px 8px; font-size: 12px; }
+.yaricap-satir { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 11px; color: var(--soluk); }
+.yaricap-satir input { flex: 1; accent-color: var(--vurgu); }
 .konum-sayi { font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .konum-sayi small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--soluk); }
 #konum .satir { margin-top: 6px; }

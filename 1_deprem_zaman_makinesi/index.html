@@ -7,7 +7,7 @@
   <meta name="description" content="1990'dan bugüne Türkiye ve çevresindeki M≥4.0 depremleri zaman içinde oynatan interaktif harita.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <div id="map"></div>
@@ -53,11 +53,10 @@
   <section id="konum" class="gizli" aria-live="polite">
     <button id="konum-kapat" type="button" aria-label="Kapat">×</button>
     <div class="konum-baslik">Bu noktanın <b id="yaricap-yazi">50 km</b> çevresi</div>
-    <div class="grup yaricaplar" id="yaricaplar" role="group" aria-label="Yarıçap">
-      <button type="button" data-km="10">10 km</button>
-      <button type="button" data-km="25">25 km</button>
-      <button type="button" data-km="50" class="secili">50 km</button>
-      <button type="button" data-km="100">100 km</button>
+    <div class="yaricap-satir">
+      <span>1</span>
+      <input id="yaricap" type="range" min="0" max="1000" step="1" value="630" aria-label="Yarıçap (km)">
+      <span>500 km</span>
     </div>
     <div id="konum-icerik"></div>
   </section>
@@ -103,6 +102,6 @@
   <div id="hata" class="gizli"></div>
 
   <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

@@ -583,11 +583,13 @@
     konumIpucu.classList.add('gizli');
   }
 
-  document.getElementById('yaricaplar').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-km]');
-    if (!b) return;
-    YARICAP_KM = Number(b.dataset.km);
-    [...b.parentNode.children].forEach(x => x.classList.toggle('secili', x === b));
+  // Yarıçap kaydırıcısı: 1–500 km, logaritmik (küçük değerlerde ince ayar yapılabilsin)
+  const yaricapEl = document.getElementById('yaricap');
+  const kaydiricidanKm = (v) => Math.max(1, Math.round(Math.pow(500, v / 1000)));
+  const kmdenKaydirici = (km) => Math.round(1000 * Math.log(km) / Math.log(500));
+  yaricapEl.value = String(kmdenKaydirici(YARICAP_KM));
+  yaricapEl.addEventListener('input', () => {
+    YARICAP_KM = kaydiricidanKm(Number(yaricapEl.value));
     document.getElementById('yaricap-yazi').textContent = YARICAP_KM + ' km';
     if (sonKonum) konumSorgula(sonKonum[0], sonKonum[1]);
   });

@@ -42,6 +42,7 @@
   let ozellikler = [];   // büyüklük filtresinden geçenler
   let minMag = 4;
   let sonKonum = null;   // son sorgulanan [lon, lat]
+  let ucBoyut = params.get('3b') === '1'; // 3B enerji sütunları
   let zamanlar = null;   // Float64Array, ikili arama için
   let buyukler = [];     // M >= 7 depremlerin indeksleri
   let BITIS = Date.now();
@@ -120,6 +121,15 @@
       'circle-opacity': ['*', 0.9, ['get', 'a']]
     } });
 
+    // 3B enerji sütunları (yalnızca 3B modunda görünür)
+    map.addSource('sutunlar', { type: 'geojson', data: bos });
+    map.addLayer({ id: 'sutun', type: 'fill-extrusion', source: 'sutunlar', layout: { visibility: 'none' }, paint: {
+      'fill-extrusion-height': ['get', 'h'],
+      'fill-extrusion-base': 0,
+      'fill-extrusion-color': ['step', ['get', 'm'], '#ffe066', 5, '#ff9f1c', 6, '#f25c54', 7, '#9b5de5'],
+      'fill-extrusion-opacity': 0.88
+    } });
+
     // Konum sorgusu: 50 km'lik daire ve merkez
     map.addSource('konum', { type: 'geojson', data: bos });
     map.addLayer({ id: 'konum-alan', type: 'fill', source: 'konum', filter: ['==', ['geometry-type'], 'Polygon'],
@@ -169,6 +179,7 @@
 
     grafigiKur();
     listeyiKur();
+    if (ucBoyut) ucBoyutAyarla(true, false);
 
     if (KAYIT) {
       zamanaGit(BASLANGIC, true);
@@ -206,7 +217,42 @@
       liste[i - ilk] = f;
     }
     map.getSource('depremler').setData({ type: 'FeatureCollection', features: liste });
+    if (ucBoyut) sutunlariGuncelle(liste);
     bilgiPaneliniGuncelle(son);
+  }
+
+  // ---------- 3B sütunlar ----------
+  // Her deprem kendi sütunudur. Yükseklik ve renk büyüklük sınıfına göre:
+  // M4 sarı/kısa, M5 turuncu, M6 kırmızı, M7+ mor/çok uzun.
+  function sutunlariGuncelle(liste) {
+    const ozl = new Array(liste.length);
+    for (let i = 0; i < liste.length; i++) {
+      const f = liste[i];
+      const [lon, lat] = f.geometry.coordinates;
+      const m = f.properties.mag;
+      const yari = 0.03 + (m - 4) * 0.022;                 // kare yarı kenarı (derece)
+      const yariX = yari / Math.cos(lat * Math.PI / 180);
+      ozl[i] = { type: 'Feature', properties: { m, o: f.properties.o || 1,
+          h: 4000 * Math.pow(2.6, m - 4) },               // M4 ≈ 4 km, M5 ≈ 10, M6 ≈ 27, M7 ≈ 70, M7.7 ≈ 140 km
+        geometry: { type: 'Polygon', coordinates: [[[lon - yariX, lat - yari], [lon + yariX, lat - yari],
+          [lon + yariX, lat + yari], [lon - yariX, lat + yari], [lon - yariX, lat - yari]]] } };
+    }
+    map.getSource('sutunlar').setData({ type: 'FeatureCollection', features: ozl });
+  }
+
+  function ucBoyutAyarla(acik, animasyonlu) {
+    ucBoyut = acik;
+    document.getElementById('uc-boyut').classList.toggle('secili', acik);
+    document.body.classList.toggle('uc-boyut', acik);
+    map.setLayoutProperty('sutun', 'visibility', acik ? 'visible' : 'none');
+    ['hale', 'nokta'].forEach(id => map.setPaintProperty(id, 'circle-opacity',
+      acik ? ['*', 0.12, ['get', 'o']] : (id === 'hale' ? ['*', 0.35, ['get', 'o']] : ['*', 0.85, ['get', 'o']])));
+    if (acik) { map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); }
+    else { map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); }
+    const kamera = acik ? { pitch: 58, bearing: -18 } : { pitch: 0, bearing: 0 };
+    animasyonlu ? map.easeTo({ ...kamera, duration: 1200 }) : map.jumpTo(kamera);
+    if (!acik) map.getSource('sutunlar').setData(bos);
+    anaKatmaniGuncelle();
   }
 
   function parlamayiGuncelle() {
@@ -392,6 +438,8 @@
     hiz = Number(b.dataset.hiz);
     [...el.hizlar.children].forEach(x => x.classList.toggle('secili', x === b));
   });
+
+  document.getElementById('uc-boyut').addEventListener('click', () => ucBoyutAyarla(!ucBoyut, true));
 
   document.getElementById('esikler').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-esik]');

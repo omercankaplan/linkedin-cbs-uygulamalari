@@ -97,6 +97,15 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
 #konum-ipucu button { display: block; margin-top: 6px; background: rgba(255,159,28,.18); color: var(--yazi);
   border: 1px solid rgba(255,159,28,.4); border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
 
+.lejant-3b { display: none; }
+body.uc-boyut .lejant-3b { display: block; }
+body.uc-boyut .lejant-2b { display: none; }
+.renk-cubugu.enerji { background: linear-gradient(90deg, #ffe066, #ff9f1c 27%, #f25c54 55%, #c9184a 80%, #9b5de5); }
+.siniflar { display: flex; justify-content: space-between; align-items: flex-end; margin: 4px 0 6px; }
+.siniflar span { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--soluk); }
+.siniflar i { display: block; width: 14px; border-radius: 2px 2px 0 0; }
+.lejant-not { color: var(--soluk); font-size: 10.5px; line-height: 1.4; }
+
 /* Büyük depremler listesi */
 .tekil { background: transparent; color: var(--soluk); border: 1px solid var(--cizgi); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
 .tekil.secili { background: rgba(255,159,28,.18); color: var(--yazi); }
@@ -139,3 +148,4 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
 /* Video kayıt modu (?kayit=1) */
 body.kayit #kontroller, body.kayit #lejant, body.kayit #altbilgi, body.kayit #ipucu, body.kayit #konum, body.kayit #konum-ipucu, body.kayit #buyuk-liste { display: none !important; }
 body.kayit #baslik h1 { font-size: 15px; }
+body.kayit .maplibregl-ctrl-scale { display: none; }

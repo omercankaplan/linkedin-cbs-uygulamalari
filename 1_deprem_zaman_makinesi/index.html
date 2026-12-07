@@ -7,7 +7,7 @@
   <meta name="description" content="1990'dan bugüne Türkiye ve çevresindeki M≥4.0 depremleri zaman içinde oynatan interaktif harita.">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <div id="map"></div>
@@ -26,6 +26,17 @@
   <div id="vurgu" class="gizli"></div>
 
   <section id="lejant">
+    <div class="lejant-3b">
+      <div class="lejant-baslik">3B: büyüklük</div>
+      <div class="siniflar">
+        <span><i style="background:#ffe066;height:6px"></i>M4</span>
+        <span><i style="background:#ff9f1c;height:12px"></i>M5</span>
+        <span><i style="background:#f25c54;height:22px"></i>M6</span>
+        <span><i style="background:#9b5de5;height:40px"></i>M7+</span>
+      </div>
+      <div class="lejant-not">Her deprem bir sütun. Büyüklük arttıkça sütun uzar ve rengi değişir.</div>
+    </div>
+    <div class="lejant-2b">
     <div class="lejant-baslik">Derinlik (km)</div>
     <div class="renk-cubugu"></div>
     <div class="renk-etiketleri"><span>0</span><span>15</span><span>40</span><span>100+</span></div>
@@ -35,6 +46,7 @@
       <span><i style="width:10px;height:10px"></i>5</span>
       <span><i style="width:18px;height:18px"></i>6</span>
       <span><i style="width:30px;height:30px"></i>7+</span>
+    </div>
     </div>
   </section>
 
@@ -74,6 +86,7 @@
         <button type="button" data-esik="6">M6+</button>
       </div>
       <button type="button" id="liste-ac" class="tekil">Büyük depremler</button>
+      <button type="button" id="uc-boyut" class="tekil" title="Deprem enerjisini 3B sütunlarla göster">3B</button>
       <div class="grup" id="modlar" role="group" aria-label="Gösterim modu">
         <button type="button" data-mod="birikimli" class="secili">Birikimli</button>
         <button type="button" data-mod="kayan">Kayan pencere</button>
@@ -90,6 +103,6 @@
   <div id="hata" class="gizli"></div>
 
   <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

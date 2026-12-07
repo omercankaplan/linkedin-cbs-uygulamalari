@@ -480,7 +480,7 @@
   document.getElementById('liste-kapat').addEventListener('click', listeyiKapat);
 
   // ---------- Konum sorgusu ----------
-  const YARICAP_KM = 50;
+  let YARICAP_KM = 50;
   const konumEl = document.getElementById('konum');
   const konumIcerik = document.getElementById('konum-icerik');
   const konumIpucu = document.getElementById('konum-ipucu');
@@ -533,6 +533,15 @@
     konumEl.classList.remove('gizli');
     konumIpucu.classList.add('gizli');
   }
+
+  document.getElementById('yaricaplar').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-km]');
+    if (!b) return;
+    YARICAP_KM = Number(b.dataset.km);
+    [...b.parentNode.children].forEach(x => x.classList.toggle('secili', x === b));
+    document.getElementById('yaricap-yazi').textContent = YARICAP_KM + ' km';
+    if (sonKonum) konumSorgula(sonKonum[0], sonKonum[1]);
+  });
 
   document.getElementById('konum-kapat').addEventListener('click', () => {
     konumEl.classList.add('gizli');

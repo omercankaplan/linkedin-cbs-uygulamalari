@@ -83,7 +83,9 @@ html, body { margin: 0; height: 100%; background: #0b0d12; color: var(--yazi);
 #konum { position: absolute; top: 62px; left: 12px; width: 270px; padding: 12px 14px; font-size: 13px; line-height: 1.5;
   background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 #konum-kapat { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: var(--soluk); font-size: 20px; cursor: pointer; }
-.konum-baslik { color: var(--soluk); margin-bottom: 4px; }
+.konum-baslik { color: var(--soluk); margin-bottom: 6px; }
+.yaricaplar { margin-bottom: 8px; }
+.yaricaplar button { padding: 4px 8px; font-size: 12px; }
 .konum-sayi { font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .konum-sayi small { font-size: 13px; font-weight: 400; color: var(--soluk); }
 #konum .satir { margin-top: 6px; }

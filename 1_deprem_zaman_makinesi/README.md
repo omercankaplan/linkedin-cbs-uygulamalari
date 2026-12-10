@@ -2,6 +2,8 @@
 
 **Canlı:** https://omercankaplan.github.io/linkedin-cbs-uygulamalari/1_deprem_zaman_makinesi/
 
+📖 **Nasıl yaptık?** Adım adım anlatım: [nasil-yaptik/](nasil-yaptik/)
+
 🇹🇷 [Türkçe](#türkçe) · 🇬🇧 [English](#english)
 
 ---
@@ -17,7 +19,7 @@ Türkiye'de 1990'dan bugüne yaşanan **M ≥ 4.0** depremleri zaman içinde oyn
 - Bilgi paneli: yıl, toplam deprem sayısı, yılın en büyük depremi
 - M ≥ 7.0 depremlerde oynatma kısa bir süre durur ve etiket gösterir (etiketler veriden üretilir)
 - Üzerine gelince tarih, büyüklük, derinlik ve konum
-- **Konum sorgusu:** haritada bir yere tıkla (ya da "Konumumu kullan"): 50 km çevredeki deprem sayısı, en büyüğü ve en sonuncusu
+- **Konum sorgusu:** haritada bir yere tıkla (ya da "Konumumu kullan"): 1–500 km arasında seçilebilen çevredeki deprem sayısı, en büyüğü ve en sonuncusu
 - **Büyüklük filtresi:** M4+, M5+, M6+
 - **Büyük depremler listesi:** M6+ depremlere tıklayınca harita oraya uçar ve zaman o güne gider
 - **3B mod:** her deprem bir sütun; yüksekliği ve rengi büyüklüğe göre (M4 sarı/kısa … M7+ mor/uzun). `?3b=1` ile doğrudan açılır
@@ -62,7 +64,7 @@ An interactive web map that replays **M ≥ 4.0** earthquakes in Turkey from 199
 - Info panel: year, running total, the year's largest event
 - Playback pauses briefly at M ≥ 7.0 events with a label generated from the data
 - Hover tooltip with date, magnitude, depth and location
-- **Location query:** click anywhere (or use your location) to see quakes within 50 km
+- **Location query:** click anywhere (or use your location) to see quakes within an adjustable 1–500 km radius
 - **Magnitude filter:** M4+, M5+, M6+
 - **Major earthquakes list:** click an M6+ event to fly there and jump to that date
 - **3D mode:** every earthquake as a column, height and colour by magnitude (`?3b=1`)

@@ -1,6 +1,6 @@
 # Nasıl yaptık? Türkiye Deprem Zaman Makinesi
 
-Bu klasör, [Türkiye Deprem Zaman Makinesi](https://omercankaplan.github.io/linkedin-cbs-uygulamalari/1_deprem_zaman_makinesi/) uygulamasının veriden yayına kadar nasıl hazırlandığını anlatıyor. Amaç, bir CBS öğrencisinin elindeki açık veriyle sunucusuz, derleme adımı olmayan bir web haritasını nasıl üretebileceğini adım adım göstermek.
+Bu klasör, [Türkiye Deprem Zaman Makinesi](https://omercankaplan.github.io/deprem-zaman-makinesi/) uygulamasının veriden yayına kadar nasıl hazırlandığını anlatıyor. Amaç, bir CBS öğrencisinin elindeki açık veriyle sunucusuz, derleme adımı olmayan bir web haritasını nasıl üretebileceğini adım adım göstermek.
 
 🎬 [30 saniyelik tanıtım videosu (3B mod)](video_3b.mp4)
 
@@ -87,20 +87,12 @@ Yükseklik formülü `4000 × 2,6^(M − 4)` metre. Büyüklük ölçeği logari
 
 ## 8. Yayınlamak
 
-- Kod GitHub Desktop ile bu depoya gönderiliyor, GitHub Pages `main` dalından otomatik yayınlıyor.
+- Kod GitHub Desktop ile GitHub'daki deprem-zaman-makinesi deposuna gönderiliyor, GitHub Pages `main` dalından otomatik yayınlıyor.
 - Tarayıcıların eski dosyayı önbellekten getirmemesi için `index.html` içinde `app.js?v=12` gibi bir sürüm numarası var. Her değişiklikte bu numara artırılıyor.
 
 ## 9. Video
 
 Adrese `?kayit=1&3b=1` eklenince kontroller gizleniyor ve oynatma 4x hızla kendiliğinden başlıyor (yaklaşık 30 saniye). Bu klasördeki video, sayfa kare kare (saniyede 30 kare) görüntülenip `ffmpeg` ile birleştirilerek hazırlandı.
-
-## 10. Karşılaştığımız sorunlar
-
-- **Veri 1976'dan değil 1990'dan başlıyor:** AFAD kataloğunda daha eski kayıt çıkmadı. Başlangıç yılı artık koda yazılmıyor, veriden okunuyor.
-- **Komşu ülke depremleri:** dikdörtgen alan yetmedi, yukarıdaki il ve kıyı mesafesi filtresi yazıldı.
-- **GitHub Pages güncellenmedi:** GitHub Actions'ta takılan yayınlar oldu. Ayarlar > Pages'te kaynağı kapatıp yeniden açmak ve sürüm numarasını artırmak çözdü.
-- **Yerelde açılmama:** bir tarayıcı eklentisi (VPN) `localhost`'u engelliyordu.
-- **Görünmeyen düğmeler:** koyu temada düğmeler fark edilmiyordu, renkleri açıldı.
 
 ## Kullanılanlar
 
